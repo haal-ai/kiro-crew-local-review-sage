@@ -1,0 +1,78 @@
+{
+  "name": "local-review-sage",
+  "version": "0.1.2",
+  "displayName": "Local Review Sage",
+  "description": "Reviews a folder of LOCAL git repositories across three scopes — working tree, staged/unpushed commits, and whole feature branch — with no GitHub, no pull request, and no gh CLI. Reuses a vendored copy of the Code Review Sage engine to produce a prioritized Focus Report, a CodeRabbit-shaped NDJSON export, and a two-stage coordinated autofix plan.",
+  "author": "kirocrew",
+  "license": "MIT",
+  "tags": [
+    "code-review",
+    "developer-tools",
+    "git",
+    "local"
+  ],
+  "highlights": [
+    "Three git scopes: working tree, staged/unpushed, whole branch — each with its own review depth",
+    "Entirely local — no GitHub, no PR, no gh CLI; git is invoked through safe arg lists",
+    "Vendored sage-review engine, so it stands alone with zero dependency on the built-in app",
+    "NDJSON export in the CodeRabbit --agent shape, plus a two-stage coordinated fix plan",
+    "All repo content is treated as untrusted data and fenced before it enters a review prompt"
+  ],
+  "defaultEnabled": false,
+  "platform": {
+    "os": [
+      "macos",
+      "linux",
+      "windows"
+    ]
+  },
+  "skills": [
+    "skills/local-review",
+    "skills/sage-review",
+    "skills/learn-from-sage"
+  ],
+  "backend": {
+    "hooks": {
+      "routes": "backend.routes:register_routes"
+    }
+  },
+  "ui": {
+    "entry": "index.mjs",
+    "pages": [
+      {
+        "route": "/local-review-sage",
+        "label": "Local Review Sage",
+        "iconUrl": "icon.svg"
+      }
+    ]
+  },
+  "permissions": {
+    "api": [
+      "/api/apps/local-review-sage",
+      "/api/apps/local-review-sage/*"
+    ],
+    "mcpTools": [
+      "read",
+      "glob",
+      "grep"
+    ],
+    "storage": true,
+    "network": false
+  },
+  "dependencies": {
+    "commands": [
+      "git"
+    ]
+  },
+  "setup": {
+    "onInstall": "bash install.sh",
+    "onUpdate": "bash install.sh"
+  },
+  "iconUrl": "/app-assets/local-review-sage/icon.svg",
+  "useCases": [
+    "Review your uncommitted working-tree changes before you commit, your unpushed commits before you push, or a whole feature branch before you merge — all against local git, ranked by risk."
+  ],
+  "configuration": [
+    "Set the parent folder that contains your local git repositories in the page, then pick a repo and a scope. git must be on the gateway host PATH (it is a declared dependency)."
+  ]
+}

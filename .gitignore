@@ -1,0 +1,24 @@
+# Runtime data (seeded by install.sh at the installed path)
+data/config.json
+data/*.tmp
+data/jobs/
+# Python bytecode
+__pycache__/
+*.pyc
+# OS cruft
+.DS_Store
+# Test scratch (git-init'd temp repos + pytest cache)
+.pytest_tmp/
+.pytest_cache/
+# Transient commit-message file
+.commitmsg.txt
+
+# Local configuration, credentials, and generated runtime files.
+.env
+.env.*
+!.env.example
+config.local.json
+private-config.json
+.playwright-cli/
+node_modules
+.venv/
